@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>180 Day Challenge</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="box">
+<h1>💑 180 Day Couple Challenge</h1>
+
+<h2>Gyanaprakash Joshi ❤️ Bhavna Tripathy</h2>
+
+<h1 id="day">Loading...</h1>
+<p id="left"></p>
+
+<div class="bar">
+<div id="fill"></div>
+</div>
+
+<p class="quote">Together grow. Together win.</p>
+</div>
+
+<script>
+fetch("/api/day")
+.then(res => res.json())
+.then(data => {
+document.getElementById("day").innerText = "Day " + data.day + " / 180";
+document.getElementById("left").innerText = data.left + " Days Remaining";
+document.getElementById("fill").style.width = data.progress + "%";
+});
+</script>
+
+</body>
+</html>
